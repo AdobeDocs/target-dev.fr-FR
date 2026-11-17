@@ -1,6 +1,6 @@
 ---
 title: API de mise à jour du profil en bloc Adobe Target
-description: Découvrez comment utiliser l’[!DNL Adobe Target] [!UICONTROL API de mise à jour de profil en bloc] pour envoyer les données de profil de plusieurs visiteurs aux [!DNL Target] afin de les utiliser dans le ciblage.
+description: Découvrez comment utiliser [!DNL Adobe Target] [!UICONTROL l’API de mise à jour de profil en masse] pour envoyer les données de profil de plusieurs visiteurs à [!DNL Target] en vue de leur utilisation dans le ciblage.
 feature: APIs/SDKs
 contributors: https://github.com/icaraps
 exl-id: 0f38d109-5273-4f73-9488-80eca115d44d
@@ -25,16 +25,16 @@ topic_v2:
     internal-label: Security
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: 3a1674348a1cb39351051addf8e063efbf0dc9e9
+source-git-commit: 78a2ba4a9668cee9813788f03c81eb68f3a6af07
 workflow-type: tm+mt
-source-wordcount: '1336'
+source-wordcount: '1316'
 ht-degree: 6%
 ---
 # [!DNL Adobe Target Bulk Profile Update API]
 
-L’[!DNL Adobe Target] [!UICONTROL API de mise à jour de profil en bloc] vous permet de mettre à jour en bloc les profils d’utilisateurs de plusieurs visiteurs sur un site web à l’aide d’un fichier par lots.
+L’API [!DNL Adobe Target] [!UICONTROL de mise à jour de profil en bloc] vous permet de mettre à jour en bloc les profils d’utilisateurs de plusieurs visiteurs d’un site web à l’aide d’un fichier de commandes.
 
-Grâce à l’[!UICONTROL API de mise à jour de profil en bloc], vous pouvez envoyer des données de profil de visiteur détaillées sous la forme de paramètres de profil à de nombreux utilisateurs à [!DNL Target] de n’importe quelle source externe. Les sources externes peuvent inclure les systèmes de gestion de la relation client (CRM) ou de point de vente (POS), qui ne sont généralement pas disponibles sur une page web.
+À l’aide de l’API [!UICONTROL de mise à jour de profil en bloc], vous pouvez envoyer facilement des données de profil de visiteur détaillées sous la forme de paramètres de profil pour de nombreux utilisateurs à [!DNL Target] à partir de n’importe quelle source externe. Les sources externes peuvent inclure les systèmes de gestion de la relation client (CRM) ou de point de vente (POS), qui ne sont généralement pas disponibles sur une page web.
 
 | Version | Exemple d’URL | Fonctionnalités |
 | --- | --- | --- |
@@ -43,15 +43,15 @@ Grâce à l’[!UICONTROL API de mise à jour de profil en bloc], vous pouvez en
 
 >[!NOTE]
 >
->La version 2 (v2) du [!DNL Bulk Profile Update API] est la version actuelle. Toutefois, [!DNL Target] continue de prendre en charge la version 1 (v1).
+>La version 2 (v2) de [!DNL Bulk Profile Update API] est la version actuelle. Cependant, [!DNL Target] continue de prendre en charge la version 1 (v1).
 >
->* Si votre implémentation de [!DNL Target] utilise [!DNL Experience Cloud ID] (ECID) comme identifiant de profil pour les visiteurs anonymes, n’utilisez pas `pcId` comme clé dans un fichier de commandes de la version 2 (v2). L’utilisation de `pcId` avec la version v2 du [!DNL Bulk Profile Update API] est réservée aux implémentations [!DNL Target] autonomes qui ne reposent pas sur l’ECID.
+>* Si votre implémentation de [!DNL Target] utilise [!DNL Experience Cloud ID] (ECID) comme identifiant de profil pour les visiteurs anonymes, n’utilisez pas `pcId` comme clé dans un fichier de commandes de la version 2 (v2). L’utilisation de `pcId` avec la version v2 de [!DNL Bulk Profile Update API] est destinée uniquement aux implémentations [!DNL Target] autonomes qui ne dépendent pas d’ECID.
 >
->* Si votre mise en œuvre utilise l’ECID pour l’identification du profil et que vous souhaitez utiliser `pcId` comme clé dans le fichier par lot, utilisez la version 1 (v1) de l’API.
+>* Si votre implémentation utilise l’ECID pour l’identification du profil et que vous souhaitez utiliser `pcId` comme clé dans le fichier par lot, utilisez la version 1 (v1) de l’API.
 >
 >* Si votre implémentation utilise `thirdPartyId` pour l’identification de profil, utilisez la version 2 (v2) de l’API avec `thirdPartyId` comme clé.
 
-## Avantages de l’[!UICONTROL API de mise à jour de profil en bloc]
+## Avantages de l’[!UICONTROL API de mise à jour des profils en masse]
 
 * Nombre d’attributs de profil illimité.
 * Les attributs de profil envoyés via le site peuvent être mis à jour via l’API et inversement.
@@ -83,10 +83,10 @@ batch=pcId,param1,param2,param3,param4
 Vous référencez ce fichier dans l’appel POST aux serveurs [!DNL Target] pour le traiter. Lors de la création du fichier de commandes, tenez compte des points suivants :
 
 * La première ligne du fichier doit spécifier les en-têtes de colonne.
-* Le premier en-tête doit être un `pcId` ou un `thirdPartyId`. L’identifiant visiteur  n’est pas pris en charge. [!UICONTROL pcId] est un visitorID généré par [!DNL Target]. `thirdPartyId` est un identifiant spécifié par l’application cliente et transmis à [!DNL Target] par le biais d’un appel de mbox, selon les `mbox3rdPartyId`. Il faut l&#39;appeler ici `thirdPartyId`.
+* Le premier en-tête doit être `pcId` ou `thirdPartyId`. L’identifiant visiteur [!UICONTROL Marketing Cloud] n’est pas pris en charge. [!UICONTROL pcId] est un visitorID généré par [!DNL Target]. `thirdPartyId` est un ID spécifié par l’application cliente, qui est transmis à [!DNL Target] par le biais d’un appel de mbox en tant que `mbox3rdPartyId`. Il doit être appelé ici `thirdPartyId`.
 * Pour des raisons de sécurité, les paramètres et valeurs que vous spécifiez dans le fichier par lot doivent être encodés en URL à l’aide d’UTF-8. Les paramètres et les valeurs peuvent être transférés vers d’autres nœuds Edge pour traitement via des requêtes HTTP.
-* Les paramètres doivent être au format `paramName` uniquement. Les paramètres s’affichent dans [!DNL Target] sous la forme `profile.paramName`.
-* Si vous utilisez la version v2 de l’[!UICONTROL API de mise à jour de profil en bloc], vous n’avez pas besoin de spécifier toutes les valeurs de paramètre pour chaque `pcId`. Les profils sont créés pour tout `pcId` ou `mbox3rdPartyId` introuvable dans [!DNL Target]. Si vous utilisez v1, les profils ne sont pas créés pour les pcIds ou mbox3rdPartyIds manquants. Pour plus d’informations, voir [Gestion des valeurs vides dans le  [!DNL Bulk Profile Update API]](#empty) ci-dessous.
+* Les paramètres doivent être au format `paramName` uniquement. Les paramètres sont affichés dans [!DNL Target] en tant que `profile.paramName`.
+* Si vous utilisez [!UICONTROL l&#39;API de mise à jour de profil en masse] v2, vous n&#39;avez pas besoin de spécifier toutes les valeurs de paramètre pour chaque `pcId`. Les profils sont créés pour tout(e) `pcId` ou `mbox3rdPartyId` introuvable dans [!DNL Target]. Si vous utilisez v1, les profils ne sont pas créés pour les pcIds ou mbox3rdPartyIds manquants. Pour plus d&#39;informations, voir [Gestion des valeurs vides dans le [!DNL Bulk Profile Update API]](#empty) ci-dessous.
 * La taille du fichier de traitement par lot doit être inférieure à 50 Mo. En outre, le nombre total de lignes ne doit pas dépasser 500 000. Cette limite permet de s’assurer que les serveurs ne sont pas submergés par un trop grand nombre de requêtes.
 * Le nombre d’attributs que vous pouvez charger n’est pas limité. Cependant, la taille totale des données de profil externes, qui comprennent les attributs du client, l’API de profil, les paramètres de profil In-Mbox et la sortie de script de profil, ne doit pas dépasser 64 Ko.
 * Les paramètres et les valeurs sont sensibles à la casse.
@@ -95,15 +95,15 @@ Vous référencez ce fichier dans l’appel POST aux serveurs [!DNL Target] pour
 
 >[!IMPORTANT]
 >
->Tous les noms et toutes les valeurs de paramètre doivent être encodés en URL (UTF-8) avant d’envoyer le lot, envoyé avec `Content-Type: application/x-www-form-urlencoded`, avec le corps commençant par `batch=`. Les caractères réservés non codés sont lus en tant que syntaxe de requête au lieu des données, ce qui peut entraîner le rejet du lot, sa troncation ou sa corruption.
+>Tous les noms et toutes les valeurs de paramètre doivent être encodés en URL (UTF-8) avant d’envoyer le lot, envoyé avec `Content-Type: application/x-www-form-urlencoded`, dont le corps commence par `batch=`. Les caractères réservés non codés sont lus en tant que syntaxe de requête au lieu des données, ce qui peut entraîner le rejet du lot, sa troncation ou sa corruption.
 >
->Si vous recevez une réponse « Erreur inattendue » sans `batchId`, consultez la section [&#x200B; L’API de mise à jour de profil en masse renvoie « Erreur inattendue »](https://experienceleague.adobe.com/fr/docs/experience-cloud-kcs/kbarticles/ka-24281) pour connaître les étapes de dépannage.
+>Si vous recevez une réponse « Erreur inattendue » sans problème `batchId`, consultez [L’API de mise à jour du profil en masse renvoie « Erreur inattendue »](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-24281) pour connaître les étapes de dépannage.
 
 Les caractères suivants sont généralement présents dans les valeurs de profil, mais ont une signification spéciale dans les données `application/x-www-form-urlencoded`. Si vous les envoyez sans codage, la requête échoue ou les données sont corrompues sans erreur évidente :
 
 | Caractère | Coder en tant que | En cas d’envoi non codé |
 |---|---|---|
-| `%` | `%25` | Le lot entier est rejeté. La réponse renvoie un HTTP 200 avec `success=false` et le message « Erreur inattendue », et aucune `batchId` n’est émise. |
+| `%` | `%25` | Le lot entier est rejeté. La réponse renvoie un HTTP 200 avec `success=false` et le message « Erreur inattendue », et aucun `batchId` n’est émis. |
 | `&` | `%26` | Le lot est tronqué silencieusement au premier `&`. Les lignes restantes sont ignorées, ce qui peut entraîner une mise à jour partielle ou une réponse « Le lot est vide ». |
 | `+` | `%2B` | Le caractère est converti silencieusement en un espace, ce qui corrompt la valeur stockée. |
 | `=` | `%3D` | Le caractère peut être mal interprété comme une limite de champ. |
@@ -114,7 +114,7 @@ Notez que les lettres, les chiffres, les caractères accentués UTF-8 et les car
 
 ## Requête HTTP POST
 
-Envoyez une requête HTTP POST aux serveurs Edge de [!DNL Target] pour traiter le fichier. Voici un exemple de requête HTTP POST pour le fichier batch.txt à l’aide de la commande curl :
+Envoyez une requête HTTP POST aux serveurs Edge [!DNL Target] pour traiter le fichier. Voici un exemple de requête HTTP POST pour le fichier batch.txt à l’aide de la commande curl :
 
 ```
 curl -X POST --data-binary @BATCH.TXT http://CLIENTCODE.tt.omtrdc.net/m2/CLIENTCODE/v2/profile/batchUpdate
@@ -158,11 +158,11 @@ Les valeurs attendues pour les champs de statut sont les suivantes :
 | --- | --- |
 | [!UICONTROL complete] | La demande de mise à jour du lot de profils a été effectuée avec succès. Aucune action n’est nécessaire. |
 | [!UICONTROL incomplet] | La demande de mise à jour par lots de profils est toujours en cours de traitement et n’est pas terminée. Aucune action n’est nécessaire. |
-| [!UICONTROL coincé] | La demande de mise à jour par lots du profil est bloquée et n’a pas pu être terminée. Si un lot reste bloqué même après 24 heures à compter de son chargement, vous devez le charger à nouveau. |
+| [!UICONTROL bloqué] | La demande de mise à jour par lots du profil est bloquée et n’a pas pu être terminée. Si un lot reste bloqué même après 24 heures à compter de son chargement, vous devez le charger à nouveau. |
 
 ### Réponse détaillée d’URL de statut du lot
 
-Une réponse plus détaillée peut être récupérée en transmettant un `showDetails=true` de paramètre à l’URL `batchStatus` ci-dessus.
+Une réponse plus détaillée peut être récupérée en transmettant un paramètre `showDetails=true` à l’URL `batchStatus` ci-dessus.
 
 Par exemple :
 
@@ -186,7 +186,7 @@ http://mboxedge45.tt.omtrdc.net/m2/demo/profile/batchStatus?batchId=demo-1701473
 
 ## Gérer les valeurs vides dans le [!DNL Bulk Profile Update API] {#empty}
 
-Lors de l’utilisation du [!DNL Bulk Profile Update API] [!DNL Target] (v1 ou v2), il est important de comprendre comment le système gère les valeurs de paramètre ou d’attribut vides.
+Lors de l’utilisation de [!DNL Target] [!DNL Bulk Profile Update API] (v1 ou v2), il est important de comprendre comment le système gère les valeurs de paramètre ou d’attribut vides.
 
 ### Comportement attendu
 
@@ -194,14 +194,12 @@ L’envoi de valeurs vides (champs « », nuls ou manquants) pour des paramètre
 
 * **Les valeurs vides sont ignorées** : l’API filtre les valeurs vides pendant le traitement pour éviter les mises à jour inutiles ou dénuées de sens.
 
-* **Pas d’effacement des données existantes** : si un paramètre possède déjà une valeur, l’envoi d’une valeur vide la laisse inchangée.
+* **Pas d&#39;effacement des données existantes** : si un paramètre a déjà une valeur, l&#39;envoi d&#39;une valeur vide la laisse inchangée.
 
-* **Les lots vides uniquement sont ignorés** : si un lot ne contient que des valeurs vides ou nulles, il est entièrement ignoré et aucune mise à jour n’est appliquée.
+* **Les lots vides uniquement sont ignorés** : si un lot contient uniquement des valeurs vides ou nulles, il est entièrement ignoré et aucune mise à jour n’est appliquée.
 
 ### Remarques supplémentaires
 
-Ce comportement s’applique aux versions v1 et v2 du [!DNL Bulk Profile Update API].
+Ce comportement s’applique à la fois aux versions v1 et v2 de [!DNL Bulk Profile Update API].
 
 Toute tentative d’effacement ou de suppression d’un attribut en envoyant une valeur vide est sans effet.
-
-La prise en charge de la suppression des attributs explicites est prévue pour une version ultérieure (v3) de l’API, mais n’est pas disponible actuellement.
