@@ -40,9 +40,9 @@ ht-degree: 2%
 
 L’API Modèles, également appelée API de Place sur la liste bloquée, permet aux utilisateurs d’afficher et de gérer la liste des fonctionnalités utilisées dans les modèles de machine learning pour les activités [!UICONTROL Automated Personalization] (AP) et [!DNL Auto-Target] (AT). Si un utilisateur souhaite exclure une fonctionnalité de l’utilisation des modèles pour les activités AP ou AT, il peut utiliser l’API Modèles pour ajouter cette fonctionnalité au « place sur la liste bloquée ».
 
-Une **[!UICONTROL liste bloquée]** définit l’ensemble des fonctionnalités qui seront exclues par [!DNL Adobe Target] de ses modèles de machine learning. Pour plus d’informations sur les fonctionnalités de , consultez [Données utilisées par les algorithmes  [!DNL Target]  machine learning](https://experienceleague.adobe.com/docs/target/using/activities/automated-personalization/ap-data.html?lang=fr).
+Une **[!UICONTROL liste bloquée]** définit l’ensemble des fonctionnalités qui seront exclues par [!DNL Adobe Target] de ses modèles de machine learning. Pour plus d’informations sur les fonctionnalités, consultez [Données utilisées par [!DNL Target] les algorithmes de machine learning](https://experienceleague.adobe.com/docs/target/using/activities/automated-personalization/ap-data.html?lang=fr).
 
-Les Places sur la liste bloquée peuvent être définies par activité (niveau d’activité) ou pour toutes les activités d’un compte [!DNL Target] (niveau global).
+Les Places sur la liste bloquée peuvent être définies par activité (niveau d&#39;activité) ou pour toutes les activités d&#39;un compte [!DNL Target] (niveau global).
 
 <!-- To get started with the Models API in order to create and manage your blocklist, download the Postman Collection [here](https://git.corp.adobe.com/target/ml-configuration-management-service/tree/nextRelease/rest_api_library). Note this is an Adobe internal link. Need to publish this publicly if want to share with customers. -->
 
@@ -52,21 +52,21 @@ Affichez la spécification de l’API Modèles [ici](../administer/models-api/mo
 
 ## Conditions préalables
 
-Pour utiliser l’API Modèles, vous devez configurer l’authentification à l’aide de [&#128279;](https://developer.adobe.com/console/home) comme vous le feriez avec l’API [Target Admin](../administer/admin-api/admin-api-overview-new.md). Pour plus d’informations, voir [Configuration de l’authentification](../before-administer/configure-authentication.md).
+Pour utiliser l’API Modèles, vous devez configurer l’authentification à l’aide du [Adobe Developer Console](https://developer.adobe.com/console/home), comme vous le feriez avec l’[API d’administration Target](../administer/admin-api/admin-api-overview-new.md). Pour plus d&#39;informations, voir [Comment configurer l&#39;authentification](../before-administer/configure-authentication.md).
 
 ## Instructions d’utilisation de l’API Modèles
 
 Comment gérer les places sur la liste bloquée
 
-[**Étape 1 :**](#step1) afficher la liste des fonctionnalités d’une activité
+[**Étape 1 :**](#step1) Afficher la liste des fonctionnalités d&#39;une activité
 
-[**Étape 2 :**](#step2) vérifier la place sur la liste bloquée de l’activité
+[**Étape 2 :**](#step2) vérifiez la place sur la liste bloquée de l&#39;activité
 
-[**Étape 3 :**](#step3) ajout de fonctionnalités à la place sur la liste bloquée de l’activité
+[**Étape 3 :**](#step3) ajout de fonctionnalités à la place sur la liste bloquée de l&#39;activité
 
 [**Étape 4 :**](#step4) (Facultatif) Débloquer
 
-[**Étape 5 :**](#step5) (facultatif) Gérer la liste bloquée globale
+[**Étape 5 :**](#step5) (facultatif) gérez la liste bloquée globale
 
 
 ## Étape 1 : afficher la liste des fonctionnalités d’une activité {#step1}
@@ -124,11 +124,11 @@ Dans l’exemple illustré ici, l’utilisateur vérifie la liste des fonctionna
 
 >[!NOTE]
 >
->Pour trouver l’identifiant d’activité de votre activité, accédez à la liste des activités dans l’interface utilisateur de [!DNL Target]. Cliquez sur l’activité qui vous intéresse. L’ID d’activité s’affiche dans le corps de la page d’aperçu des activités qui en résulte, ainsi qu’à la fin de l’URL de cette page.
+>Pour trouver l’identifiant d’activité de votre activité, accédez à la liste des activités dans l’interface utilisateur [!DNL Target]. Cliquez sur l’activité qui vous intéresse. L’ID d’activité s’affiche dans le corps de la page d’aperçu des activités qui en résulte, ainsi qu’à la fin de l’URL de cette page.
 
-Le **[!UICONTROL externalName]** est un nom convivial pour une fonctionnalité. Elle est créée par [!DNL Target], et il est possible que cette valeur change au fil du temps. Les utilisateurs peuvent afficher ces noms conviviaux dans le rapport Personalization Insights [&#128279;](https://experienceleague.adobe.com/docs/target/using/reports/insights/personalization-insights-reports.html?lang=fr).
+**[!UICONTROL externalName]** est un nom convivial pour une fonctionnalité. Elle est créée par [!DNL Target] et il est possible que cette valeur change au fil du temps. Les utilisateurs peuvent afficher ces noms conviviaux dans le [rapport Personalization Insights](https://experienceleague.adobe.com/docs/target/using/reports/insights/personalization-insights-reports.html?lang=fr).
 
-Le **[!UICONTROL internalName]** est l’identifiant réel de la fonctionnalité. Il est également créé par [!DNL Target], mais il ne peut pas être modifié. Il s’agit de la valeur que vous devez référencer pour identifier la ou les fonctionnalités que vous souhaitez placer sur la liste bloquée.
+**[!UICONTROL internalName]** est l&#39;identifiant réel de la fonctionnalité. Il est également créé par [!DNL Target], mais ne peut pas être modifié. Il s’agit de la valeur que vous devez référencer pour identifier la ou les fonctionnalités que vous souhaitez placer sur la liste bloquée.
 
 Notez que pour que la liste des fonctionnalités soit renseignée avec des valeurs (c’est-à-dire pour qu’elle soit non nulle), une activité :
 
@@ -141,7 +141,7 @@ Ensuite, affichez la place sur la liste bloquée. En d’autres termes, vérifie
 
 >[!ERROR]
 >
->Notez que la `/blockList/` est sensible à la casse dans la requête.
+>Notez que `/blockList/` est sensible à la casse dans la requête.
 
 >[!BEGINTABS]
 
@@ -165,19 +165,19 @@ Dans l’exemple illustré ici, l’utilisateur vérifie la liste des fonctionna
 
 >[!NOTE]
 >
->Il se peut que des résultats vides comme celui-ci s’affichent la première fois que vous vérifiez la place sur la liste bloquée complète, avant d’y ajouter des fonctionnalités. Cependant, une fois que vous avez ajouté (et ensuite supprimé) des fonctionnalités d’un tableau de fonctionnalités, vous pouvez voir des résultats légèrement différents, dans lesquels un tableau de fonctionnalités vide et placé sur la liste bloquée est renvoyé. Poursuivez la lecture pour voir un exemple à ce sujet à [étape 4](#step4).
+>Il se peut que des résultats vides comme celui-ci s’affichent la première fois que vous vérifiez la place sur la liste bloquée complète, avant d’y ajouter des fonctionnalités. Cependant, une fois que vous avez ajouté (et ensuite supprimé) des fonctionnalités d’un tableau de fonctionnalités, vous pouvez voir des résultats légèrement différents, dans lesquels un tableau de fonctionnalités vide et placé sur la liste bloquée est renvoyé. Poursuivez la lecture pour en voir un exemple à l’[Étape 4](#step4).
 
 ## Étape 3 : ajout de fonctionnalités à la place sur la liste bloquée de l&#39;activité {#step3}
 
-Pour ajouter des fonctionnalités à la place sur la liste bloquée, remplacez la requête GET par PUT et modifiez le corps de la requête pour spécifier la `blockedFeatureSources` ou le `blockedFeatures` selon vos besoins.
+Pour ajouter des fonctionnalités à la place sur la liste bloquée, remplacez la requête de GET par PUT et modifiez le corps de la requête pour spécifier le `blockedFeatureSources` ou le `blockedFeatures` selon vos besoins.
 
-* Le corps de la requête nécessite `blockedFeatures` ou `blockedFeatureSources`. Les deux peuvent être inclus.
-* Renseignez les `blockedFeatures` avec des valeurs identifiées à partir de `internalName`. Voir [Étape 1](#step1).
-* Renseignez les `blockedFeatureSources` avec les valeurs du tableau ci-dessous.
+* Le corps de la requête nécessite soit `blockedFeatures` soit `blockedFeatureSources`. Les deux peuvent être inclus.
+* Renseignez `blockedFeatures` avec des valeurs identifiées à partir de `internalName`. Voir [Étape 1](#step1).
+* Renseignez `blockedFeatureSources` avec les valeurs du tableau ci-dessous.
 
-Notez que `blockedFeatureSources` indique l’origine d’une fonctionnalité. Pour les besoins de la liste bloquée, ils servent de groupes ou de catégories de fonctionnalités, ce qui permet aux utilisateurs et utilisatrices de bloquer des ensembles entiers de fonctionnalités à la fois. Les valeurs de `blockedFeatureSources` correspondent aux premiers caractères de l’identifiant d’une fonctionnalité (valeurs `blockedFeatures` ou `internalName`) ; elles peuvent donc également être considérées comme des « préfixes de fonctionnalité ».
+Notez que `blockedFeatureSources` indique l’origine d’une fonctionnalité. Pour les besoins de la liste bloquée, ils servent de groupes ou de catégories de fonctionnalités, ce qui permet aux utilisateurs et utilisatrices de bloquer des ensembles entiers de fonctionnalités à la fois. Les valeurs de `blockedFeatureSources` correspondent aux premiers caractères de l’identifiant d’une fonctionnalité (`blockedFeatures` ou `internalName` valeurs) ; elles peuvent donc également être considérées comme des « préfixes de fonctionnalité ».
 
-### Tableau des valeurs `blockedFeatureSources` {#table}
+### Tableau de `blockedFeatureSources` valeurs {#table}
 
 | Préfixe | Description |
 | --- | --- |
@@ -223,11 +223,11 @@ PUT https://mc.adobe.io/<tenant>/target/models/features/blockList/<campaignId>
 
 >[!ENDTABS]
 
-Dans l’exemple illustré ici, l’utilisateur bloque deux fonctionnalités, `SES_PREVIOUS_VISIT_COUNT` et `SES_TOTAL_SESSIONS`, qu’il a précédemment identifiées en interrogeant la liste complète des fonctionnalités de l’activité dont l’ID d’activité est 260480, comme décrit à l’[Étape 1](#step1). Ils bloquent également toutes les fonctionnalités provenant des segments Experience Cloud, ce qui est réalisé en bloquant les fonctionnalités avec le préfixe « AAM », comme décrit dans le [tableau](#table) ci-dessus.
+Dans l’exemple illustré ici, l’utilisateur bloque deux fonctionnalités, `SES_PREVIOUS_VISIT_COUNT` et `SES_TOTAL_SESSIONS`, qu’il a précédemment identifiées en interrogeant la liste complète des fonctionnalités de l’activité dont l’ID d’activité est 260480, comme décrit dans [Étape 1](#step1). Ils bloquent également toutes les fonctionnalités provenant des segments Experience Cloud, ce qui est réalisé en bloquant les fonctionnalités avec le préfixe « AAM », comme décrit dans le [tableau](#table) ci-dessus.
 
 ![Étape 3](assets/models-api-step-3.png)
 
-Notez qu’après avoir placé sur la liste bloquée une fonctionnalité, il est recommandé de vérifier la place sur la liste bloquée mise à jour en effectuant à nouveau [Étape 2](#step2) (GET la liste bloquée). Vérifiez que les résultats s’affichent comme prévu (vérifiez que les résultats incluent les fonctionnalités ajoutées à partir de la dernière requête PUT).
+Notez qu&#39;après avoir placé sur la liste bloquée une fonctionnalité, il est recommandé de vérifier la place sur la liste bloquée mise à jour en effectuant à nouveau [l&#39;étape 2](#step2) (GET la liste bloquée). Vérifiez que les résultats s’affichent comme prévu (vérifiez que les résultats incluent les fonctionnalités ajoutées à partir de la dernière requête PUT).
 
 ## Étape 4 : (Facultatif) Débloquer {#step4}
 
@@ -257,21 +257,21 @@ PUT https://mc.adobe.io/<tenant>/target/models/features/blockList/<campaignId>
 
 >[!ENDTABS]
 
-Dans l’exemple illustré ici, l’utilisateur efface son pour l’activité dont l’ID d’activité est 260840. Notez que la réponse confirme l’existence de tableaux vides pour les fonctionnalités bloquées et leurs sources (`blockedFeatureSources` et `blockedFeatures`, respectivement).
+Dans l’exemple illustré ici, l’utilisateur efface son pour l’activité dont l’ID d’activité est 260840. Notez que la réponse confirme des tableaux vides pour les fonctionnalités bloquées et leurs sources—`blockedFeatureSources` et `blockedFeatures`, respectivement.
 
 ![Étape 4](assets/models-api-step-4.png)
 
-Comme toujours, après avoir modifié la place sur la liste bloquée, il est recommandé d’effectuer à nouveau l’[étape 2](#step2) (OBTENEZ la liste bloquée pour vérifier que la liste inclut les fonctionnalités comme prévu). Dans l’exemple illustré ici, l’utilisateur vérifie que sa liste bloquée est maintenant vide.
+Comme toujours, après avoir modifié la place sur la liste bloquée, il est recommandé d&#39;effectuer à nouveau [l&#39;étape 2](#step2) (OBTENEZ la liste bloquée pour vérifier que la liste inclut des fonctionnalités comme prévu). Dans l’exemple illustré ici, l’utilisateur vérifie que sa liste bloquée est maintenant vide.
 
 ![Étape 4b](assets/models-api-step-4b.png)
 
 Question : Comment supprimer une partie, mais pas la totalité, d’une ?
 
-Réponse : pour supprimer un sous-ensemble distinct de fonctionnalités placées sur la liste bloquée d’une liste bloquée à fonctionnalités multiples, les utilisateurs et utilisatrices peuvent simplement envoyer la liste mise à jour des fonctionnalités qu’ils ou elles souhaitent bloquer dans [la demande de suppression de la liste bloquée &#x200B;](#step3), plutôt que d’effacer l’intégralité de la grille et de rajouter les fonctionnalités souhaitées. En d’autres termes, envoyez la liste des fonctionnalités mise à jour (comme indiqué à l’[étape 3](#step3)) en veillant à exclure les fonctionnalités que vous souhaitez « supprimer » de la place sur la liste bloquée.
+Réponse : pour supprimer un sous-ensemble distinct de fonctionnalités placées sur la liste bloquée d’une liste bloquée multifonction, les utilisateurs peuvent simplement envoyer la liste mise à jour des fonctionnalités qu’ils souhaitent bloquer dans [la demande de suppression de la liste bloquée](#step3), au lieu d’effacer l’intégralité de la et de rajouter les fonctionnalités souhaitées. En d’autres termes, envoyez la liste des fonctionnalités mise à jour (comme indiqué à l’[Étape 3](#step3)) en veillant à exclure les fonctionnalités que vous souhaitez « supprimer » de la.
 
 ## Étape 5 : (facultatif) gérer la liste bloquée globale {#step5}
 
-Les exemples ci-dessus s’inscrivaient tous dans le cadre d’une seule activité. Vous pouvez également bloquer les fonctionnalités de toutes les activités sur un client donné (client), au lieu d’avoir à spécifier la liste bloquée de chaque activité individuellement. Pour effectuer une place sur la liste bloquée globale, utilisez l’appel `/blockList/global` au lieu de `blockList/<campaignId>`.
+Les exemples ci-dessus s’inscrivaient tous dans le cadre d’une seule activité. Vous pouvez également bloquer les fonctionnalités de toutes les activités sur un client donné (client), au lieu d’avoir à spécifier la liste bloquée de chaque activité individuellement. Pour effectuer une place sur la liste bloquée globale, utilisez l’appel `/blockList/global`, au lieu de `blockList/<campaignId>`.
 
 >[!BEGINTABS]
 
@@ -310,8 +310,8 @@ Question : L’exemple de code ci-dessus n’est-il pas redondant ?
 
 Réponse : Oui. Il est redondant de bloquer les fonctionnalités dont les valeurs commencent par « AAM », tout en bloquant également toutes les fonctionnalités dont la source est « AAM ». Par conséquent, toutes les fonctionnalités provenant d’AAM (segments Experience Cloud) seront bloquées. Par conséquent, si l’objectif est de bloquer toutes les fonctionnalités des segments Experience Cloud, il n’est pas nécessaire de spécifier individuellement certaines fonctionnalités commençant par « AAM », dans l’exemple ci-dessus.
 
-Étape finale : que ce soit au niveau de l’activité ou au niveau global, il est recommandé de vérifier votre place sur la liste bloquée après l’avoir modifiée, pour vous assurer qu’elle contient les valeurs attendues. Pour ce faire, modifiez la `PUT` en `GET`.
+Étape finale : que ce soit au niveau de l’activité ou au niveau global, il est recommandé de vérifier votre place sur la liste bloquée après l’avoir modifiée, pour vous assurer qu’elle contient les valeurs attendues. Pour ce faire, remplacez `PUT` par `GET`.
 
-L’exemple de réponse illustré ci-dessous indique [!DNL Target] bloque deux fonctionnalités individuelles, ainsi que toutes les fonctionnalités provenant de « AAM », « PRO » et « ENV ».
+L’exemple de réponse illustré ci-dessous indique que [!DNL Target] bloque deux fonctionnalités individuelles, ainsi que toutes les fonctionnalités provenant de « AAM », « PRO » et « ENV ».
 
 ![Étape 5](assets/models-api-step-5.png)
